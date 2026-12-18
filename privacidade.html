@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Política de privacidade (versão preliminar) — Yoken</title>
+<meta name="description" content="Política de privacidade preliminar do aplicativo Yoken, da 3MR Soluções LTDA.">
+<style>
+  :root { --ink:#1b1f24; --muted:#5f6b78; --line:#e3e7ec; --accent:#1f6f8b; --bg:#fbfbfa; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color:var(--ink); background:var(--bg); line-height:1.6; }
+  a { color:var(--accent); text-decoration:none; } a:hover { text-decoration:underline; }
+  header { border-bottom:1px solid var(--line); }
+  .nav { max-width:860px; margin:0 auto; padding:12px 20px; display:flex; align-items:center; gap:18px; }
+  .brand { font-weight:700; font-size:20px; color:var(--ink); letter-spacing:.02em; }
+  .nav a.back { margin-left:auto; font-size:14px; color:var(--muted); }
+  main { max-width:860px; margin:0 auto; padding:36px 20px 60px; }
+  h1 { font-size:32px; margin:0 0 6px; letter-spacing:-.01em; }
+  h2 { font-size:21px; margin:34px 0 10px; }
+  p, li { font-size:16.5px; }
+  p { margin:0 0 12px; }
+  ul { padding-left:22px; margin:0 0 12px; }
+  .notice { background:#fff7e6; border:1px solid #f3d9a4; border-radius:10px; padding:14px 16px; font-size:15px; margin:18px 0 26px; }
+  .muted { color:var(--muted); }
+  table { border-collapse:collapse; width:100%; font-size:15px; margin:10px 0 16px; }
+  th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { color:var(--muted); font-weight:600; }
+  footer { border-top:1px solid var(--line); padding:22px 20px 40px; font-size:13.5px; color:var(--muted); text-align:center; }
+</style>
+</head>
+<body>
+<header>
+  <nav class="nav"><a class="brand" href="index.html">Yoken</a><a class="back" href="index.html">← Voltar ao início</a></nav>
+</header>
+<main>
+  <h1>Política de privacidade</h1>
+  <p class="muted">Versão preliminar · dezembro de 2026 · 3MR Soluções LTDA</p>
+
+  <div class="notice"><strong>Documento preliminar.</strong> O aplicativo Yoken está em desenvolvimento e ainda não está disponível ao público. Esta página descreve, com antecedência, como o tratamento de dados foi projetado. A versão definitiva, revisada por assessoria jurídica, será publicada antes da disponibilização do aplicativo nas lojas e substituirá esta.</p>
+
+  <h2>1. Quem somos</h2>
+  <p>A 3MR Soluções LTDA, CNPJ 67.763.553/0001-77, com sede na Av. Tancredo Neves, 2539, Edifício CEO Salvador Shopping, Torre Londres, Salvador — BA, CEP 41820-021, é a controladora dos dados pessoais tratados pelo aplicativo Yoken, nos termos da Lei nº 13.709/2018 (Lei Geral de Proteção de Dados Pessoais, LGPD). Contato do encarregado: <a href="mailto:contato@yoken.com.br">contato@yoken.com.br</a>.</p>
+
+  <h2>2. O que o Yoken faz</h2>
+  <p>O Yoken é um aplicativo de mensagens entre um profissional de saúde e um cliente (paciente, familiar ou cuidador), em que cada mensagem é assinada pela biometria do aparelho de quem a envia. O desenho do serviço parte de um princípio: a plataforma precisa saber <em>quem</em> escreveu e <em>quando</em>, e não precisa saber <em>o quê</em>.</p>
+
+  <h2>3. Dados que tratamos e por quê</h2>
+  <table>
+    <tr><th>Dado</th><th>Finalidade</th><th>Base legal</th><th>Onde fica</th></tr>
+    <tr><td>Nome, CPF e data de nascimento, lidos do documento de identidade (QR Code da CNH ou imagem do documento)</td><td>Identificar o titular da conta de forma única e impedir contas duplicadas ou falsas</td><td>Execução de contrato; prevenção à fraude</td><td>Servidor do Yoken (nome e CPF cifrados; CPF também em forma de hash para consultas)</td></tr>
+    <tr><td>Imagem facial para prova de vida e comparação com o documento</td><td>Confirmar que a pessoa que se cadastra é a dona do documento</td><td>Consentimento específico para dado biométrico (LGPD, art. 11)</td><td>Processada pelo operador de verificação de identidade e descartada; o Yoken não armazena a imagem de prova de vida</td></tr>
+    <tr><td>Foto de perfil (foto do cartão)</td><td>Permitir que a outra parte reconheça o interlocutor dentro do aplicativo</td><td>Execução de contrato</td><td>Servidor do Yoken, cifrada; visível apenas para pessoas com vínculo ativo</td></tr>
+    <tr><td>E-mail</td><td>Comunicações sobre a conta, recuperação e avisos legais</td><td>Execução de contrato</td><td>Servidor do Yoken</td></tr>
+    <tr><td>Número de registro profissional (CRM e UF), para profissionais</td><td>Conferir a inscrição ativa junto ao Conselho Federal de Medicina</td><td>Execução de contrato; obrigação legal</td><td>Servidor do Yoken</td></tr>
+    <tr><td>Chave pública de assinatura e identificador do aparelho</td><td>Verificar a autoria de cada mensagem e garantir um aparelho por conta</td><td>Execução de contrato</td><td>Servidor do Yoken; a chave privada nunca sai do aparelho</td></tr>
+    <tr><td>Resumo criptográfico (hash), assinatura e carimbo de tempo de cada mensagem; horários de envio e leitura</td><td>Comprovar autoria, integridade e tempo das mensagens, sem acesso ao conteúdo</td><td>Execução de contrato; exercício regular de direitos</td><td>Servidor do Yoken</td></tr>
+    <tr><td>Registros de compra e consumo de selos</td><td>Prestação de contas, nota fiscal e devoluções</td><td>Obrigação legal; execução de contrato</td><td>Servidor do Yoken</td></tr>
+    <tr><td>Identificador de notificação (push token)</td><td>Avisar que há uma nova mensagem, sem revelar remetente ou conteúdo</td><td>Execução de contrato</td><td>Servidor do Yoken</td></tr>
+  </table>
+  <p><strong>O que não coletamos:</strong> número de telefone, lista de contatos, localização, conteúdo das mensagens e fotos trocadas.</p>
+
+  <h2>4. Conteúdo das mensagens</h2>
+  <p>As mensagens e as fotos anexadas são cifradas de ponta a ponta. Só os aparelhos do remetente e do destinatário possuem as chaves para lê-las. O servidor do Yoken transporta o conteúdo cifrado e guarda apenas o hash, a assinatura e os horários. Não existe cópia das conversas nos servidores da 3MR, nem para fins de suporte, nem por ordem interna; a 3MR não tem meios técnicos de ler o conteúdo.</p>
+  <p>O usuário pode, opcionalmente, manter um backup cifrado das próprias conversas na sua conta Apple ou Google. Esse backup é regido pelas políticas desses provedores e pela senha ou biometria do próprio usuário.</p>
+
+  <h2>5. Operadores e compartilhamento</h2>
+  <ul>
+    <li><strong>Verificação de identidade:</strong> a leitura do documento e a comparação facial são realizadas por um serviço de validação de identidade contratado pela 3MR, que atua como operador e compara os dados com bases oficiais. A 3MR não recebe nem armazena a imagem de prova de vida.</li>
+    <li><strong>Conselho Federal de Medicina:</strong> consulta da situação cadastral do CRM informado pelo profissional, em base pública.</li>
+    <li><strong>Infraestrutura em nuvem e notificações:</strong> provedores de hospedagem e os serviços de notificação da Apple e do Google, que recebem apenas o identificador do aparelho e um texto genérico.</li>
+    <li><strong>Meios de pagamento:</strong> App Store, Google Play ou provedor de pagamento do portal web, conforme o canal de compra de selos.</li>
+  </ul>
+  <p>A 3MR não vende dados pessoais, não os usa para publicidade e não os compartilha com terceiros para finalidades próprias deles.</p>
+
+  <h2>6. Retenção</h2>
+  <ul>
+    <li>Dados cadastrais: enquanto a conta existir e por até 30 dias após o pedido de exclusão.</li>
+    <li>Hash, assinatura e carimbo de tempo das mensagens: 20 anos, prazo compatível com a guarda de documentação em saúde, para que qualquer das partes possa comprovar autoria e tempo de uma mensagem que ela própria tenha guardado.</li>
+    <li>Registros financeiros: 5 anos, por obrigação fiscal.</li>
+  </ul>
+
+  <h2>7. Seus direitos</h2>
+  <p>O titular pode confirmar a existência de tratamento, acessar, corrigir, portar e solicitar a eliminação dos seus dados, bem como revogar o consentimento, pelo próprio aplicativo ou pelo e-mail <a href="mailto:contato@yoken.com.br">contato@yoken.com.br</a>. A exclusão da conta é feita no aplicativo, com exportação prévia opcional das conversas em PDF e devolução do valor de selos pagos, válidos e não usados, conforme o termo de compra. Alguns registros são mantidos pelos prazos legais indicados acima.</p>
+
+  <h2>8. Menores de idade</h2>
+  <p>O Yoken não admite contas de pessoas com menos de 18 anos. Menores são atendidos como pessoas representadas na conta do responsável legal.</p>
+
+  <h2>9. Segurança</h2>
+  <p>A chave de assinatura fica no hardware seguro do aparelho, protegida pela biometria do sistema operacional, e é destruída se a biometria do aparelho for alterada. O aplicativo exige biometria ativa, recusa aparelhos modificados (root, jailbreak, emuladores), permite um único aparelho por conta e não mostra nome, foto ou conteúdo em notificações nem na tela bloqueada.</p>
+
+  <h2>10. Alterações</h2>
+  <p>Esta política será substituída pela versão definitiva antes do lançamento público, e qualquer alteração posterior será comunicada dentro do aplicativo e nesta página, com a data da versão.</p>
+</main>
+<footer>© 2026 3MR Soluções LTDA · CNPJ 67.763.553/0001-77 · <a href="index.html">yoken.com.br</a></footer>
+</body>
+</html>

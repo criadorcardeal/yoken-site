@@ -3,47 +3,211 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Yoken — em breve</title>
-<meta name="description" content="Yoken: mensagens assinadas entre médico e paciente. Em desenvolvimento por 3MR Soluções LTDA, Salvador, Bahia.">
+<title>Yoken — mensagens assinadas entre profissional e cliente</title>
+<meta name="description" content="Yoken é um aplicativo de mensagens em que cada mensagem é assinada pela biometria de quem a envia. Desenvolvido pela 3MR Soluções LTDA, Salvador, Bahia. Primeiro uso: comunicação entre médico e paciente.">
+<link rel="canonical" href="https://yoken.com.br/">
 <style>
-  :root { --ink:#1b1f24; --muted:#5f6b78; --line:#e3e7ec; --accent:#1f6f8b; --bg:#fbfbfa; }
+  :root { --ink:#1b1f24; --muted:#5f6b78; --line:#e3e7ec; --accent:#1f6f8b; --accent-ink:#14556b; --bg:#fbfbfa; --card:#ffffff; --soft:#eef4f7; }
   * { box-sizing:border-box; }
-  html,body { margin:0; height:100%; }
-  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-         color:var(--ink); background:var(--bg); display:flex; flex-direction:column; min-height:100vh; }
-  main { flex:1; display:flex; align-items:center; justify-content:center; padding:48px 24px; }
-  .card { max-width:560px; width:100%; }
-  .mark { display:flex; align-items:center; gap:14px; margin-bottom:28px; }
-  .mark svg { width:44px; height:44px; }
-  .mark h1 { font-size:28px; letter-spacing:.02em; margin:0; font-weight:700; }
-  p { font-size:17px; line-height:1.55; margin:0 0 14px; }
-  .lead { font-size:20px; font-weight:600; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color:var(--ink); background:var(--bg); line-height:1.55; }
+  a { color:var(--accent); text-decoration:none; }
+  a:hover { text-decoration:underline; }
+  header { position:sticky; top:0; background:rgba(251,251,250,.94); backdrop-filter:blur(6px); border-bottom:1px solid var(--line); z-index:10; }
+  .nav { max-width:1040px; margin:0 auto; padding:12px 20px; display:flex; align-items:center; gap:18px; flex-wrap:wrap; }
+  .brand { display:flex; align-items:center; gap:10px; font-weight:700; font-size:20px; letter-spacing:.02em; color:var(--ink); }
+  .brand svg { width:30px; height:30px; }
+  .nav ul { list-style:none; margin:0 0 0 auto; padding:0; display:flex; gap:16px; flex-wrap:wrap; font-size:14px; }
+  .nav ul a { color:var(--muted); }
+  main { max-width:1040px; margin:0 auto; padding:0 20px; }
+  section { padding:56px 0; border-bottom:1px solid var(--line); }
+  section:last-of-type { border-bottom:0; }
+  h1 { font-size:40px; line-height:1.15; margin:0 0 18px; letter-spacing:-.01em; }
+  h2 { font-size:28px; margin:0 0 18px; letter-spacing:-.01em; }
+  h3 { font-size:18px; margin:0 0 8px; }
+  p { margin:0 0 14px; font-size:17px; }
+  .lead { font-size:21px; color:var(--muted); max-width:720px; }
+  .pill { display:inline-block; font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); border:1px solid var(--accent); border-radius:999px; padding:4px 12px; margin-bottom:18px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:18px; margin-top:22px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:20px; }
+  .card p { font-size:15.5px; margin-bottom:8px; }
+  .card p:last-child { margin-bottom:0; }
+  .steps { counter-reset:step; display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:18px; margin-top:22px; }
+  .step { background:var(--soft); border-radius:12px; padding:18px 18px 18px 56px; position:relative; font-size:15.5px; }
+  .step::before { counter-increment:step; content:counter(step); position:absolute; left:16px; top:16px; width:28px; height:28px; border-radius:50%; background:var(--accent); color:#fff; font-weight:700; display:flex; align-items:center; justify-content:center; font-size:14px; }
+  .two { display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:28px; }
+  ul.plain { padding-left:20px; margin:0 0 14px; }
+  ul.plain li { margin-bottom:6px; font-size:16px; }
+  details { border:1px solid var(--line); border-radius:10px; padding:12px 16px; margin-bottom:10px; background:var(--card); }
+  summary { cursor:pointer; font-weight:600; font-size:16px; }
+  details p { margin:10px 0 0; font-size:15.5px; }
+  .notice { background:#fff7e6; border:1px solid #f3d9a4; border-radius:10px; padding:14px 16px; font-size:15px; margin-top:18px; }
   .muted { color:var(--muted); }
-  .pill { display:inline-block; font-size:13px; letter-spacing:.06em; text-transform:uppercase; color:var(--accent);
-          border:1px solid var(--accent); border-radius:999px; padding:4px 12px; margin-bottom:22px; }
-  a { color:var(--accent); text-decoration:none; border-bottom:1px solid transparent; }
-  a:hover { border-bottom-color:var(--accent); }
-  footer { border-top:1px solid var(--line); padding:18px 24px; font-size:13px; color:var(--muted); text-align:center; }
+  dl { display:grid; grid-template-columns:max-content 1fr; gap:6px 18px; font-size:15.5px; margin:0; }
+  dt { color:var(--muted); }
+  dd { margin:0; }
+  footer { border-top:1px solid var(--line); margin-top:30px; padding:26px 20px 40px; font-size:13.5px; color:var(--muted); }
+  footer .in { max-width:1040px; margin:0 auto; display:flex; flex-wrap:wrap; gap:8px 28px; justify-content:space-between; }
+  @media (max-width:640px) { h1 { font-size:31px; } h2 { font-size:24px; } dl { grid-template-columns:1fr; } }
 </style>
 </head>
 <body>
-<main>
-  <div class="card">
-    <span class="pill">Em desenvolvimento</span>
-    <div class="mark" aria-hidden="true">
-      <svg viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+<header>
+  <nav class="nav" aria-label="Principal">
+    <a class="brand" href="#inicio" aria-label="Yoken, página inicial">
+      <svg viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
         <rect x="2" y="2" width="40" height="40" rx="10" stroke="#1f6f8b" stroke-width="3"/>
         <path d="M13 14 L22 25 L31 14" stroke="#1f6f8b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
         <path d="M22 25 V32" stroke="#1f6f8b" stroke-width="3" stroke-linecap="round"/>
       </svg>
-      <h1>Yoken</h1>
+      Yoken
+    </a>
+    <ul>
+      <li><a href="#problema">O problema</a></li>
+      <li><a href="#como-funciona">Como funciona</a></li>
+      <li><a href="#para-quem">Para quem</a></li>
+      <li><a href="#seguranca">Segurança</a></li>
+      <li><a href="#status">Estado do projeto</a></li>
+      <li><a href="#empresa">A empresa</a></li>
+      <li><a href="#faq">Perguntas</a></li>
+      <li><a href="#contato">Contato</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <section id="inicio">
+    <span class="pill">Em desenvolvimento · Salvador, Bahia</span>
+    <h1>Mensagens assinadas, uma de cada vez, entre quem atende e quem é atendido.</h1>
+    <p class="lead">O Yoken é um aplicativo de mensagens em que cada mensagem é assinada pela biometria de quem a envia, no próprio celular. O paciente sabe que foi o médico quem respondeu; o médico sabe que foi o paciente quem escreveu. O primeiro uso é a comunicação entre médico e paciente fora da consulta.</p>
+    <p class="muted">Desenvolvido pela 3MR Soluções LTDA. Primeira versão em teste fechado; a entrada é por convite do profissional de saúde.</p>
+  </section>
+
+  <section id="problema">
+    <h2>O problema que o Yoken resolve</h2>
+    <div class="two">
+      <div>
+        <h3>Do lado do profissional</h3>
+        <p>Quem dá o número pessoal ao paciente passa a receber mensagens a qualquer hora, de qualquer época, com expectativa de resposta imediata. Quem não dá é visto como distante. E o atendimento por aplicativo de mensagens comum não tem regra, não tem prazo e não tem registro de quem realmente escreveu.</p>
+      </div>
+      <div>
+        <h3>Do lado do paciente</h3>
+        <p>No Brasil, golpes por mensagem usam nomes e fotos de pessoas conhecidas, inclusive de médicos e clínicas. Um paciente não tem como saber se a mensagem que chegou veio de fato do seu médico. E a dúvida simples de pós-operatório muitas vezes fica sem canal adequado.</p>
+      </div>
     </div>
-    <p class="lead">Mensagens assinadas entre médico e paciente.</p>
-    <p>Cada mensagem é assinada pela biometria de quem a envia, no próprio celular. O paciente sabe que foi o médico quem respondeu; o médico sabe que foi o paciente quem escreveu.</p>
-    <p class="muted">O aplicativo está em fase de testes fechados em Salvador, Bahia. A entrada é por convite do profissional de saúde.</p>
-    <p>Contato: <a href="mailto:contato@yoken.com.br">contato@yoken.com.br</a></p>
-  </div>
+  </section>
+
+  <section id="como-funciona">
+    <h2>Como funciona</h2>
+    <p class="lead">Um telegrama, não um bate-papo. O modelo foi desenhado para ser objetivo, auditável e respeitoso com o tempo das duas partes.</p>
+    <div class="steps">
+      <div class="step"><strong>Cadastro com identidade verificada.</strong> O usuário lê o QR Code da própria CNH ou fotografa o documento, e faz uma prova de vida facial. A conferência é feita por um serviço de validação de identidade; o nome e o CPF nunca são digitados.</div>
+      <div class="step"><strong>Chave presa ao celular e à biometria.</strong> No cadastro, o aparelho gera uma chave de assinatura protegida pela biometria do sistema (Face ID, Touch ID ou equivalente Android). Ela não sai do aparelho.</div>
+      <div class="step"><strong>Convite do profissional.</strong> O médico, após conferência do CRM, convida o paciente que já atendeu. O paciente aceita assinando com a própria biometria. Não há busca pública de pessoas nem contato não solicitado.</div>
+      <div class="step"><strong>Uma mensagem de cada vez.</strong> O paciente escreve uma única mensagem com tudo o que precisa (até 1.000 caracteres e 3 fotos). A segunda só pode ser enviada depois que a primeira for respondida.</div>
+      <div class="step"><strong>Resposta com prazo.</strong> O profissional define o prazo de resposta (72 horas por padrão) e responde, ou pede complemento. Cada envio é assinado pela biometria de quem envia e carimbado no tempo.</div>
+      <div class="step"><strong>Registro exportável.</strong> Qualquer das partes pode exportar a conversa em PDF, gerado no próprio aparelho, com as assinaturas e os horários de envio e leitura.</div>
+    </div>
+    <div class="notice"><strong>O que o Yoken não é.</strong> Não é prontuário eletrônico, não é telemedicina por vídeo, não é um canal de urgência e não substitui a consulta. Situações urgentes devem ser dirigidas a um serviço de pronto atendimento, e o aplicativo diz isso ao usuário.</div>
+  </section>
+
+  <section id="para-quem">
+    <h2>Para quem é</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Médicos e outros profissionais de saúde</h3>
+        <p>Um canal profissional separado do telefone pessoal, com prazo de resposta definido por você, uma pergunta de cada vez e registro assinado do que foi dito. O número de telefone não é informado nem registrado por ninguém.</p>
+        <p>Na primeira versão, o registro profissional é exclusivo para médicos com inscrição ativa no CFM.</p>
+      </div>
+      <div class="card">
+        <h3>Pacientes, familiares e cuidadores</h3>
+        <p>A certeza de que a resposta veio do seu médico, e de que a sua mensagem chegou a ele, com data e hora. Quem cuida de um familiar pode usar a própria conta para tratar de quem representa.</p>
+        <p>Não há conta para menores de 18 anos; eles entram como pessoas representadas pelo responsável.</p>
+      </div>
+      <div class="card">
+        <h3>Como o serviço se mantém</h3>
+        <p>O Yoken cobra uma unidade da plataforma, o <em>selo</em>, por mensagem lida. Mensagem não lida no prazo não é cobrada. O profissional pode assumir os selos dos próprios pacientes. A plataforma não intermedeia honorários: a relação financeira entre médico e paciente continua fora do aplicativo.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="seguranca">
+    <h2>Segurança e privacidade</h2>
+    <div class="two">
+      <div>
+        <ul class="plain">
+          <li><strong>Criptografia de ponta a ponta.</strong> O conteúdo das mensagens é legível apenas nos aparelhos das duas partes. O servidor guarda somente o resumo criptográfico (hash), a assinatura e o carimbo de tempo de cada mensagem.</li>
+          <li><strong>Sem backup central.</strong> Não existe cópia das conversas nos servidores do Yoken. O usuário pode manter um backup cifrado na própria conta Apple ou Google.</li>
+          <li><strong>Sem telefone.</strong> O Yoken não pede nem armazena número de telefone de ninguém. O contato é feito por convite, não por lista de contatos.</li>
+          <li><strong>Notificações genéricas.</strong> Nenhuma notificação mostra nome, foto ou trecho de mensagem; o conteúdo só aparece dentro do aplicativo, após a biometria.</li>
+        </ul>
+      </div>
+      <div>
+        <ul class="plain">
+          <li><strong>Biometria obrigatória.</strong> O aplicativo só funciona em celular com biometria ativada. A chave de assinatura é destruída se a biometria do aparelho for alterada.</li>
+          <li><strong>Um aparelho por conta.</strong> A troca de celular exige nova prova de vida.</li>
+          <li><strong>Integridade do aparelho.</strong> O aplicativo recusa aparelhos com root, jailbreak ou emulação.</li>
+          <li><strong>LGPD.</strong> O tratamento de dados segue a Lei Geral de Proteção de Dados. A verificação de identidade é feita por operador especializado, com consentimento explícito, e os dados biométricos não ficam armazenados pelo Yoken.</li>
+        </ul>
+      </div>
+    </div>
+    <p><a href="privacidade.html">Leia a política de privacidade (versão preliminar)</a>.</p>
+  </section>
+
+  <section id="status">
+    <h2>Estado do projeto</h2>
+    <p>O Yoken está em desenvolvimento. O plano de lançamento tem quatro etapas:</p>
+    <div class="grid">
+      <div class="card"><h3>1. Teste funcional fechado</h3><p>Equipe da 3MR e pessoas próximas, por meio dos programas de teste das lojas (TestFlight e teste interno do Google Play).</p></div>
+      <div class="card"><h3>2. Piloto com pacientes</h3><p>Pacientes do consultório do responsável técnico, com selos custeados pela 3MR e teste de segurança independente (pentest).</p></div>
+      <div class="card"><h3>3. Lançamento controlado</h3><p>Grupo de médicos convidados em Salvador, cada um com seus próprios pacientes, por cerca de seis meses.</p></div>
+      <div class="card"><h3>4. Lançamento público</h3><p>Disponibilização nas lojas Apple App Store e Google Play para qualquer médico com CRM ativo.</p></div>
+    </div>
+    <p class="muted" style="margin-top:18px">Datas serão publicadas nesta página conforme cada etapa for concluída. Não há lista de espera pública: o acesso de pacientes se dá sempre por convite do profissional.</p>
+  </section>
+
+  <section id="empresa">
+    <h2>A empresa</h2>
+    <div class="two">
+      <div>
+        <p>A <strong>3MR Soluções LTDA</strong> é uma empresa de tecnologia em saúde sediada em Salvador, Bahia. Desenvolve o aplicativo Yoken e um dispositivo hemostático para o sítio de punção de fístulas arteriovenosas de hemodiálise, em fase de patente.</p>
+        <p>O responsável pela empresa e pelo projeto é o <strong>Dr. Ricardo de Olivaes Lacerda</strong>, cirurgião vascular e radiologista intervencionista (CRM-BA 13.509, RQE 8566), com atuação em acessos vasculares para hemodiálise e doenças venosas. O Yoken nasce da experiência de consultório: a necessidade de um canal de contato com o paciente que seja ao mesmo tempo acessível, delimitado e confiável.</p>
+      </div>
+      <div class="card">
+        <dl>
+          <dt>Razão social</dt><dd>3MR Soluções LTDA</dd>
+          <dt>CNPJ</dt><dd>67.763.553/0001-77</dd>
+          <dt>Endereço</dt><dd>Av. Tancredo Neves, 2539 — Edifício CEO Salvador Shopping, Torre Londres<br>Caminho das Árvores, Salvador — BA, CEP 41820-021</dd>
+          <dt>E-mail</dt><dd><a href="mailto:contato@yoken.com.br">contato@yoken.com.br</a></dd>
+          <dt>Domínios</dt><dd>yoken.com.br · yoken.app.br (registrados em nome da 3MR Soluções LTDA no Registro.br)</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <h2>Perguntas frequentes</h2>
+    <details><summary>Posso baixar o Yoken agora?</summary><p>Ainda não. A primeira versão está em teste fechado. Quando chegar às lojas, o acesso de pacientes continuará sendo por convite do profissional.</p></details>
+    <details><summary>O Yoken substitui o WhatsApp do consultório?</summary><p>Para a comunicação clínica entre médico e paciente, essa é a intenção. O Yoken não serve para grupos, áudios, vídeos, agendamento ou conversas livres; serve para perguntas e respostas assinadas, uma de cada vez.</p></details>
+    <details><summary>O médico recebe dinheiro pelo aplicativo?</summary><p>Não. O Yoken cobra apenas o selo, unidade da plataforma, por mensagem lida. Qualquer honorário é tratado diretamente entre médico e paciente, fora do aplicativo.</p></details>
+    <details><summary>Por que preciso ler minha CNH e fazer prova de vida?</summary><p>Porque o valor do Yoken está em saber quem assinou cada mensagem. Sem identidade verificada no cadastro, a assinatura não prova nada. A verificação é feita uma vez; depois, só a biometria do próprio celular é usada.</p></details>
+    <details><summary>O Yoken lê minhas mensagens?</summary><p>Não pode. O conteúdo é cifrado de ponta a ponta e só existe nos aparelhos das duas partes. O servidor guarda apenas o hash, a assinatura e o horário de cada mensagem, o suficiente para comprovar autoria e tempo sem conhecer o conteúdo.</p></details>
+    <details><summary>E se eu trocar de celular ou perder o aparelho?</summary><p>A conta é presa a um único aparelho. No celular novo, você faz uma nova prova de vida e a chave antiga é revogada. As conversas podem voltar por um backup cifrado na sua própria conta Apple ou Google, se você o tiver ativado.</p></details>
+    <details><summary>Outros profissionais além de médicos poderão usar?</summary><p>Está previsto para versões futuras. A primeira versão é restrita a médicos com CRM ativo, porque a conferência de registro profissional é automática apenas nesse caso.</p></details>
+  </section>
+
+  <section id="contato">
+    <h2>Contato</h2>
+    <p>Dúvidas sobre o projeto, parcerias ou imprensa: <a href="mailto:contato@yoken.com.br">contato@yoken.com.br</a>.</p>
+    <p class="muted">Este endereço não é canal de atendimento médico. Pacientes do consultório devem usar os contatos habituais da clínica.</p>
+  </section>
 </main>
-<footer>3MR Soluções LTDA · Salvador, BA · yoken.com.br</footer>
+
+<footer>
+  <div class="in">
+    <span>© 2026 3MR Soluções LTDA · CNPJ 67.763.553/0001-77 · Salvador, BA</span>
+    <span><a href="privacidade.html">Política de privacidade</a> · <a href="mailto:contato@yoken.com.br">contato@yoken.com.br</a></span>
+  </div>
+</footer>
 </body>
 </html>
